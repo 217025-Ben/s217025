@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大唐盛世：歷史與文化全紀錄</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: #fdf6e3;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tang-gold { color: #b8860b; }
+        .tang-bg-gold { background-color: #b8860b; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="tang-bg-gold text-white py-10 shadow-lg text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-2">大唐盛世</h1>
+        <p class="text-xl opacity-90">完整皇帝年表、文化、飲食與貨幣百科</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto flex overflow-x-auto whitespace-nowrap px-4">
+            <button onclick="showTab('emperors')" class="tab-btn py-4 px-6 font-bold border-b-2 border-transparent hover:text-yellow-700 active-tab">歷代皇帝</button>
+            <button onclick="showTab('culture')" class="tab-btn py-4 px-6 font-bold border-b-2 border-transparent hover:text-yellow-700">當代文化</button>
+            <button onclick="showTab('food')" class="tab-btn py-4 px-6 font-bold border-b-2 border-transparent hover:text-yellow-700">飲食習慣</button>
+            <button onclick="showTab('currency')" class="tab-btn py-4 px-6 font-bold border-b-2 border-transparent hover:text-yellow-700">貨幣制度</button>
+            <button onclick="showTab('quiz')" class="tab-btn py-4 px-6 font-bold border-b-2 border-transparent hover:text-yellow-700 text-red-600">知識測驗</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6">
+        
+        <!-- Section: Emperors -->
+        <div id="emperors" class="tab-content active">
+            <h2 class="text-3xl font-bold mb-6 tang-gold">唐代 21 位皇帝全紀錄</h2>
+            <div class="overflow-x-auto card p-4">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200">
+                            <th class="py-3 px-2">順序</th>
+                            <th class="py-3 px-2">稱號 (姓名)</th>
+                            <th class="py-3 px-2">在位年份</th>
+                            <th class="py-3 px-2">主要事蹟</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emperor-list">
+                        <!-- Content populated by JS or static -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section: Culture -->
+        <div id="culture" class="tab-content">
+            <h2 class="text-3xl font-bold mb-6 tang-gold">當代文化：胡漢融合與詩歌巔峰</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4 border-l-4 border-yellow-600 pl-2">詩歌藝術</h3>
+                    <p class="mb-4">唐朝是詩歌的黃金時代。<b>李白</b>代表浪漫主義的巔峰，而<b>杜甫</b>則以現實主義記錄時代動盪。中晚唐則有白居易、李商隱等大師。</p>
+                    <div class="bg-gray-100 p-4 rounded text-center italic text-gray-600">
+                        [唐代詩歌書法藝術圖]
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4 border-l-4 border-yellow-600 pl-2">女性地位</h3>
+                    <p>社會風氣開放，女性地位較高。流行高腰襦裙、坦胸裝，甚至可參與馬球運動，離婚與改嫁亦非罕見。</p>
+                    <div class="bg-gray-100 p-4 rounded text-center italic text-gray-600">
+                        [唐代仕女圖之馬球活動]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Food -->
+        <div id="food" class="tab-content">
+            <h2 class="text-3xl font-bold mb-6 tang-gold">飲食習慣：羊肉、胡餅與茶道</h2>
+            <div class="card p-8 leading-relaxed">
+                <ul class="space-y-6">
+                    <li><strong class="text-lg">🍞 胡餅文化：</strong> 受西域影響，長安城隨處可見芝麻餅（胡餅），是當時最主要的主食。</li>
+                    <li><strong class="text-lg">🐑 羊肉主流：</strong> 唐人愛吃羊肉，豬肉在當時並不普遍。</li>
+                    <li><strong class="text-lg">🍦 冰點與乳製品：</strong> 喜愛食用「酥」（奶油）與「酥山」（早期冰淇淋），顯示出強烈的遊牧融合特徵。</li>
+                    <li><strong class="text-lg">🍵 煎茶法：</strong> 茶聖陸羽推廣茶經，當時飲茶需加鹽、薑、蔥等調味，稱為「煎茶」。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section: Currency -->
+        <div id="currency" class="tab-content">
+            <h2 class="text-3xl font-bold mb-6 tang-gold">經濟與貨幣：從五銖到開元通寶</h2>
+            <div class="grid md:grid-cols-3 gap-4 text-center">
+                <div class="card p-6">
+                    <h4 class="font-bold text-xl mb-2">開元通寶</h4>
+                    <p>西元 621 年廢五銖錢，創立通寶制度。影響此後千年中國貨幣格局。</p>
+                </div>
+                <div class="card p-6">
+                    <h4 class="font-bold text-xl mb-2">錢帛兼行</h4>
+                    <p>由於銅錢供應不足，法律允許絲織品（絹、布）作為大宗交易的支付手段。</p>
+                </div>
+                <div class="card p-6">
+                    <h4 class="font-bold text-xl mb-2">飛錢</h4>
+                    <p>晚唐出現的匯票，商人在一處存錢領券，他處取現，是紙幣的先驅。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Quiz -->
+        <div id="quiz" class="tab-content">
+            <h2 class="text-3xl font-bold mb-6 text-red-600">大唐知識測驗 (10 題)</h2>
+            <div id="quiz-container" class="card p-8">
+                <!-- Quiz questions will load here -->
+            </div>
+            <button id="submit-quiz" class="mt-6 bg-red-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition">提交答案</button>
+            <div id="result" class="mt-6 p-4 rounded hidden"></div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-10 mt-10 text-center">
+        <p>© 2025 大唐歷史數位學習平台 | 詳細全紀錄版本</p>
+    </footer>
+
+    <script>
+        const emperors = [
+            { id: 1, name: "唐高祖 (李淵)", years: "618-626", event: "開國皇帝，起兵太原，統一天下。" },
+            { id: 2, name: "唐太宗 (李世民)", years: "626-649", event: "貞觀之治，被尊為「天可汗」。" },
+            { id: 3, name: "唐高宗 (李治)", years: "649-683", event: "版圖最大，後期權歸武則天。" },
+            { id: 4, name: "武則天 (武曌)", years: "690-705", event: "唯一正統女皇，改國號為「周」。" },
+            { id: 5, name: "唐中宗 (李顯)", years: "684, 705-710", event: "兩度即位，神龍政變後復辟。" },
+            { id: 6, name: "唐睿宗 (李旦)", years: "684-690, 710-712", event: "兩度即位，最終禪讓李隆基。" },
+            { id: 7, name: "唐玄宗 (李隆基)", years: "712-756", event: "開元盛世之巔，後爆發安史之亂。" },
+            { id: 8, name: "唐肅宗 (李亨)", years: "756-762", event: "靈武即位，收復長安。宦官抬頭。" },
+            { id: 9, name: "唐代宗 (李豫)", years: "762-779", event: "平定安史之亂，藩鎮割據開始。" },
+            { id: 10, name: "唐德宗 (李適)", years: "779-805", event: "推行「兩稅法」，試圖削藩失敗。" },
+            { id: 11, name: "唐順宗 (李誦)", years: "805", event: "永貞革新，在位極短即退位。" },
+            { id: 12, name: "唐憲宗 (李純)", years: "805-820", event: "元和中興，短暫平定藩鎮。" },
+            { id: 13, name: "唐穆宗 (李恆)", years: "820-824", event: "朝政轉衰，沉溺遊樂。" },
+            { id: 14, name: "唐敬宗 (李湛)", years: "824-826", event: "年少荒唐，被宦官害死。" },
+            { id: 15, name: "唐文宗 (李昂)", years: "826-840", event: "甘露之變失敗，受制於宦官。" },
+            { id: 16, name: "唐武宗 (李炎)", years: "840-846", event: "會昌中興，會昌滅佛。" },
+            { id: 17, name: "唐宣宗 (李忱)", years: "846-859", event: "小太宗，晚唐最後一位明君。" },
+            { id: 18, name: "唐懿宗 (李漼)", years: "859-873", event: "生活奢靡，朝政崩潰。" },
+            { id: 19, name: "唐僖宗 (李儇)", years: "873-888", event: "黃巢之亂，皇帝出逃四川。" },
+            { id: 20, name: "唐昭宗 (李曄)", years: "888-904", event: "試圖恢復皇權無力，朱溫遷都。" },
+            { id: 21, name: "唐哀帝 (李柷)", years: "904-907", event: "末代傀儡，禪讓朱溫，唐亡。" }
+        ];
+
+        const quizData = [
+            { q: "唐朝開國皇帝是誰？", a: ["李世民", "李淵", "李隆基"], c: 1 },
+            { q: "被稱為「天可汗」且開創貞觀之治的是哪位皇帝？", a: ["唐玄宗", "唐太宗", "唐高祖"], c: 1 },
+            { q: "唐代版圖擴張到最大是在哪位皇帝在位期間？", a: ["唐高宗", "唐武宗", "唐憲宗"], c: 0 },
+            { q: "唐玄宗統治後期爆發了哪場動亂，導致國勢轉向衰落？", a: ["黃巢之亂", "八王之亂", "安史之亂"], c: 2 },
+            { q: "唐代法定的貨幣支付手段中，除了錢之外，還有哪種物品？", a: ["瓷器", "絲織品(絹、布)", "茶葉"], c: 1 },
+            { q: "陸羽編寫的哪本書確立了唐代的茶文化？", a: ["茶經", "神農本草經", "齊民要術"], c: 0 },
+            { q: "唐代女性流行哪種體態或裝束？", a: ["纏足、素服", "高腰襦裙、騎馬活動", "旗袍"], c: 1 },
+            { q: "晚唐時期出現的「飛錢」是指什麼？", a: ["一種飛鏢兵器", "輕量化的銅錢", "類似匯票的取錢憑證"], c: 2 },
+            { q: "唐武宗在位期間，為了增加政府收入與土地，採取了什麼行動？", a: ["開創科舉", "會昌滅佛", "遷都洛陽"], c: 1 },
+            { q: "唐朝滅亡後，將皇位奪走並建立新朝代的是誰？", a: ["朱溫", "王仙芝", "黃巢"], c: 0 }
+        ];
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('border-yellow-600', 'text-yellow-700'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('border-yellow-600', 'text-yellow-700');
+        }
+
+        function init() {
+            // Load Emperor List
+            const list = document.getElementById('emperor-list');
+            list.innerHTML = emperors.map(emp => `
+                <tr class="border-b hover:bg-yellow-50 transition">
+                    <td class="py-3 px-2 font-bold">${emp.id}</td>
+                    <td class="py-3 px-2">${emp.name}</td>
+                    <td class="py-3 px-2 text-sm">${emp.years}</td>
+                    <td class="py-3 px-2 text-sm">${emp.event}</td>
+                </tr>
+            `).join('');
+
+            // Load Quiz
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = quizData.map((item, index) => `
+                <div class="mb-8 p-4 border-l-4 border-gray-100">
+                    <p class="font-bold text-lg mb-3">${index + 1}. ${item.q}</p>
+                    <div class="grid gap-2">
+                        ${item.a.map((ans, i) => `
+                            <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q${index}" value="${i}" class="w-4 h-4">
+                                <span>${ans}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Quiz Submit
+            document.getElementById('submit-quiz').addEventListener('click', () => {
+                let score = 0;
+                quizData.forEach((item, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (selected && parseInt(selected.value) === item.c) {
+                        score++;
+                    }
+                });
+
+                const resultDiv = document.getElementById('result');
+                resultDiv.classList.remove('hidden');
+                resultDiv.className = `mt-6 p-6 rounded-lg text-center font-bold text-xl ${score >= 8 ? 'bg-green-100 text-green-800' : 'bg-orange-100 text-orange-800'}`;
+                resultDiv.innerHTML = `測驗結束！您的得分：${score} / 10 <br> <span class="text-sm font-normal">${score === 10 ? '完美的歷史學者！' : '繼續努力，大唐文化博大精深。'}</span>`;
+                window.scrollTo({ top: resultDiv.offsetTop - 100, behavior: 'smooth' });
+            });
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
